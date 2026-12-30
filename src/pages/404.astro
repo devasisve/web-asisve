@@ -1,0 +1,61 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { Home, Mail, ArrowRight } from "lucide-astro";
+---
+
+<Layout
+  title="Página no encontrada (404) | Asociación ASISVE"
+  description="La página que buscas no existe o ha sido movida. Vuelve al inicio de Asociación ASISVE para encontrar la información que necesitas."
+>
+  <meta name="robots" content="noindex, follow" slot="head" />
+
+  <section class="relative min-h-[75vh] flex items-center justify-center py-24 bg-dark overflow-hidden">
+    <div class="absolute top-0 left-1/4 w-96 h-96 bg-primary/15 rounded-full blur-3xl -z-10"></div>
+    <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl -z-10"></div>
+
+    <div class="container mx-auto px-4 relative z-10">
+      <div class="max-w-2xl mx-auto text-center space-y-8">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/20 border border-primary/30 text-primary-contrast text-xs font-bold uppercase tracking-widest">
+          Error 404
+        </div>
+
+        <h1 class="text-5xl md:text-7xl font-black text-white tracking-tight leading-tight">
+          Esta página no <span class="text-primary-contrast italic">está disponible</span>
+        </h1>
+
+        <p class="text-lg md:text-xl text-gray-300 leading-relaxed">
+          Es posible que el enlace haya cambiado o que la dirección tenga algún error. Puedes volver a la página principal o ponerte en contacto con nuestro equipo.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+          <a
+            href="/"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-primary hover:bg-primary/90 text-white font-bold px-8 py-4 rounded-2xl transition-all shadow-xl shadow-primary/25 hover:-translate-y-0.5"
+          >
+            <Home size={20} />
+            Volver al inicio
+          </a>
+          <a
+            href="/contact"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold px-8 py-4 rounded-2xl transition-all"
+          >
+            <Mail size={20} />
+            Contactar con ASISVE
+          </a>
+        </div>
+
+        <div class="pt-8 border-t border-white/10 flex flex-wrap items-center justify-center gap-6 text-sm text-gray-400">
+          <a href="/about" class="inline-flex items-center gap-1 hover:text-white transition-colors">
+            Sobre Nosotros <ArrowRight size={14} />
+          </a>
+          <a href="/projects" class="inline-flex items-center gap-1 hover:text-white transition-colors">
+            Proyectos <ArrowRight size={14} />
+          </a>
+          <a href="/voluntariado" class="inline-flex items-center gap-1 hover:text-white transition-colors">
+            Voluntariado <ArrowRight size={14} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

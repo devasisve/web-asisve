@@ -19,14 +19,14 @@ const {
 } = Astro.props;
 ---
 
-<div class="donorbox-container w-full max-w-[425px] mx-auto space-y-6">
+<div class="donorbox-container w-full max-w-106 mx-auto space-y-6">
   {/* Widget Wrapper */}
   <div class:list={["donorbox-widget-wrapper relative overflow-hidden rounded-[2.5rem] transition-all duration-300", className]}>
     
     {/* Elegant Lock Overlay */}
     <div 
       id="donorboxLockOverlay" 
-      class="absolute inset-0 z-20 flex flex-col items-center justify-center p-6 sm:p-10 bg-white/80 backdrop-blur-[2px] text-center transition-all duration-500 pointer-events-auto"
+      class="absolute inset-0 z-20 flex flex-col items-center justify-center p-6 sm:p-10 bg-white/80 backdrop-blur-xs text-center transition-all duration-500 pointer-events-auto"
     >
       <div class="p-8 bg-white/95 rounded-3xl shadow-2xl border border-gray-100 max-w-xs sm:max-w-sm mx-auto space-y-6">
         <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center text-primary mx-auto">
@@ -43,7 +43,7 @@ const {
     </div>
 
     {/* The Donorbox iframe wrapper */}
-    <div id="donorboxWidgetWrapper" class="transition-all duration-500 opacity-20 pointer-events-none select-none blur-[2px]">
+    <div id="donorboxWidgetWrapper" class="transition-all duration-500 opacity-20 pointer-events-none select-none blur-xs">
       <script is:inline type="module" src="https://donorbox.org/widgets.js" async></script>
       <dbox-widget 
         campaign={campaign} 
@@ -81,7 +81,7 @@ const {
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-primary"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           Protección de Datos
         </h3>
-        <p class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase tracking-wider mt-1">Información Básica</p>
+        <p class="text-xs text-gray-500 font-bold uppercase tracking-wider mt-1">Información Básica</p>
       </div>
       <button type="button" id="closeDonationPrivacyIcon" class="p-2 hover:bg-gray-100 rounded-full transition-colors text-gray-400 cursor-pointer">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
@@ -125,7 +125,7 @@ const {
     
     <!-- Footer -->
     <div class="p-6 bg-gray-50 border-t border-gray-100 flex justify-center">
-      <button type="button" id="closeDonationPrivacyBtn" class="bg-primary hover:bg-dark text-white px-10 py-3 rounded-xl font-bold transition-all shadow-lg hover:shadow-primary/20 hover:-translate-y-0.5 active:translate-y-0 min-w-[150px] cursor-pointer">
+      <button type="button" id="closeDonationPrivacyBtn" class="bg-primary hover:bg-dark text-white px-10 py-3 rounded-xl font-bold transition-all shadow-lg hover:shadow-primary/20 hover:-translate-y-0.5 active:translate-y-0 min-w-38 cursor-pointer">
         Entendido
       </button>
     </div>
@@ -248,7 +248,7 @@ const {
           Ejercicio de Derechos (ARCO-POL)
         </h4>
         <p>
-          Puede ejercitar sus derechos de Acceso, Rectificación, Supresión, Limitación, Oposición y Portabilidad remitiendo solicitud con copia de identidad a <a href="mailto:administracion@asisve.org" class="text-primary font-bold hover:underline">administracion@asisve.org</a>. Tiene derecho a reclamar ante la AEPD (<a href="https://www.aepd.es" target="_blank" class="text-primary hover:underline">www.aepd.es</a>).
+          Puede ejercitar sus derechos de Acceso, Rectificación, Supresión, Limitación, Oposición y Portabilidad remitiendo solicitud con copia de identidad a <a href="mailto:administracion@asisve.org" class="text-primary font-bold hover:underline">administracion@asisve.org</a>. Tiene derecho a reclamar ante la AEPD (<a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">www.aepd.es</a>).
         </p>
       </section>
 
@@ -256,7 +256,7 @@ const {
     
     <!-- Footer -->
     <div class="p-6 bg-gray-50 border-t border-gray-100 flex justify-center">
-      <button type="button" id="closeFullPrivacyBtn" class="bg-primary hover:bg-dark text-white px-10 py-3 rounded-xl font-bold transition-all shadow-lg hover:shadow-primary/20 hover:-translate-y-0.5 active:translate-y-0 min-w-[150px] cursor-pointer border-none">
+      <button type="button" id="closeFullPrivacyBtn" class="bg-primary hover:bg-dark text-white px-10 py-3 rounded-xl font-bold transition-all shadow-lg hover:shadow-primary/20 hover:-translate-y-0.5 active:translate-y-0 min-w-38 cursor-pointer border-none">
         Entendido y Cerrar
       </button>
     </div>
@@ -301,12 +301,12 @@ const {
     if (checkbox?.checked) {
       // Unlocked
       overlay?.classList.add('opacity-0', 'pointer-events-none');
-      widgetWrapper?.classList.remove('opacity-20', 'select-none', 'pointer-events-none', 'blur-[2px]');
+      widgetWrapper?.classList.remove('opacity-20', 'select-none', 'pointer-events-none', 'blur-xs');
       widgetWrapper?.classList.add('opacity-100');
     } else {
       // Locked
       overlay?.classList.remove('opacity-0', 'pointer-events-none');
-      widgetWrapper?.classList.add('opacity-20', 'select-none', 'pointer-events-none', 'blur-[2px]');
+      widgetWrapper?.classList.add('opacity-20', 'select-none', 'pointer-events-none', 'blur-xs');
       widgetWrapper?.classList.remove('opacity-100');
     }
   };

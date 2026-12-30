@@ -72,8 +72,9 @@
       name="Mensaje" 
       id="Mensaje" 
       rows="4" 
+      maxlength="500"
       required 
-      class="w-full px-5 py-4 rounded-2xl border border-gray-100 bg-gray-50/50 focus:bg-white focus:ring-4 focus:ring-primary/5 focus:border-primary outline-none transition-all duration-300 placeholder:text-gray-300 resize-y min-h-[128px]"
+      class="w-full px-5 py-4 rounded-2xl border border-gray-100 bg-gray-50/50 focus:bg-white focus:ring-4 focus:ring-primary/5 focus:border-primary outline-none transition-all duration-300 placeholder:text-gray-300 resize-y min-h-32"
       placeholder="Escribe tu mensaje aquí..."
     ></textarea>
     <p id="error-Mensaje" class="text-xs text-primary font-medium mt-1.5 hidden opacity-0 transition-all duration-300"></p>
@@ -114,12 +115,12 @@
 </form>
 
 <!-- Modal de Privacidad -->
-<div id="privacyModal" class="fixed inset-0 z-60 items-center justify-center bg-dark/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 hidden">
+<div id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle" class="fixed inset-0 z-60 items-center justify-center bg-dark/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 hidden">
   <div id="privacy-modal-content" class="relative w-[calc(100%-2rem)] max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden transform scale-95 transition-transform duration-300">
     <!-- Header -->
     <div class="px-8 py-6 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
       <div class="w-10"></div> <!-- Spacer -->
-      <h3 class="text-xl font-black text-dark flex items-center justify-center gap-2 flex-1 text-center">
+      <h3 id="privacyModalTitle" class="text-xl font-black text-dark flex items-center justify-center gap-2 flex-1 text-center">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         Privacidad y Términos
       </h3>
@@ -146,7 +147,7 @@
     
     <!-- Footer -->
     <div class="p-6 bg-gray-50 border-t border-gray-100 flex justify-center">
-      <button type="button" id="closePrivacyBtn" class="bg-primary hover:bg-dark text-white px-10 py-3 rounded-xl font-bold transition-all shadow-lg hover:shadow-primary/20 hover:-translate-y-0.5 active:translate-y-0 min-w-[150px]">
+      <button type="button" id="closePrivacyBtn" class="bg-primary hover:bg-dark text-white px-10 py-3 rounded-xl font-bold transition-all shadow-lg hover:shadow-primary/20 hover:-translate-y-0.5 active:translate-y-0 min-w-38">
         Entendido
       </button>
     </div>
@@ -220,6 +221,18 @@
 
   [closeModalBtn, closeModalBtnIcon].forEach(btn => {
     btn?.addEventListener('click', () => toggleModal(false));
+  });
+
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      toggleModal(false);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+      toggleModal(false);
+    }
   });
 
   // Validation Styles
@@ -335,12 +348,12 @@
       showError(asuntoInput, errorAsunto, 'El asunto es obligatorio.');
       return false;
     }
-    if (value.length < 5) {
-      showError(asuntoInput, errorAsunto, 'El asunto debe tener al menos 5 caracteres.');
+    if (value.length < 5 || value.length > 150) {
+      showError(asuntoInput, errorAsunto, 'El asunto debe tener entre 5 y 150 caracteres.');
       return false;
     }
-    if (!/^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜïÏ\s]+$/.test(value)) {
-      showError(asuntoInput, errorAsunto, 'El asunto solo puede contener letras y espacios.');
+    if (!/^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑüÜïÏ\s.,;:¡!¿?()'"/-]+$/.test(value)) {
+      showError(asuntoInput, errorAsunto, 'El asunto contiene caracteres no permitidos.');
       return false;
     }
     clearError(asuntoInput, errorAsunto);
@@ -355,8 +368,8 @@
       showError(mensajeInput, errorMensaje, 'El mensaje es obligatorio.');
       return false;
     }
-    if (value.length < 10 || value.length > 200) {
-      showError(mensajeInput, errorMensaje, 'El mensaje debe tener entre 10 y 200 caracteres.');
+    if (value.length < 10 || value.length > 1000) {
+      showError(mensajeInput, errorMensaje, 'El mensaje debe tener entre 10 y 1000 caracteres.');
       return false;
     }
     clearError(mensajeInput, errorMensaje);

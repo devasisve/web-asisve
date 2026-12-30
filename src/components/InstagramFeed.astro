@@ -4,8 +4,8 @@ const skeletonCards = [0, 1, 2];
 
 <section class="py-24 bg-dark relative overflow-hidden" id="instagram-section">
   <!-- Decorative Background -->
-  <div class="absolute top-0 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px] -z-10"></div>
-  <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[120px] -z-10"></div>
+  <div class="absolute top-0 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl -z-10"></div>
+  <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl -z-10"></div>
 
   <div class="container mx-auto px-4">
     <header class="flex flex-col md:flex-row justify-between items-end gap-8 mb-16">
@@ -23,7 +23,7 @@ const skeletonCards = [0, 1, 2];
       </div>
       
       <a 
-        href="https://www.instagram.com/asisve_/" 
+        href="https://www.instagram.com/asisve_madrid/" 
         target="_blank" 
         rel="noopener noreferrer"
         class="group flex items-center gap-4 bg-white/5 hover:bg-white/10 border border-white/10 px-8 py-4 rounded-2xl transition-all"
@@ -38,7 +38,7 @@ const skeletonCards = [0, 1, 2];
     <!-- Posts Grid (Skeletons replaced live on the client to avoid expired build-time CDN URLs) -->
     <div 
       id="instagram-posts-container" 
-      class="grid grid-cols-1 md:grid-cols-3 gap-8 min-h-[400px]"
+      class="grid grid-cols-1 md:grid-cols-3 gap-8 min-h-100"
       aria-live="polite"
     >
       {skeletonCards.map(() => (
@@ -110,7 +110,7 @@ const skeletonCards = [0, 1, 2];
           </div>
           <div class="flex items-center justify-between">
             <span
-              class="bg-primary text-white text-[10px] sm:text-xs font-bold uppercase tracking-widest flex items-center gap-2 px-4 py-2 rounded-full shadow-lg shadow-primary/20 hover:bg-dark transition-colors"
+              class="bg-primary text-white text-xs font-bold uppercase tracking-widest flex items-center gap-2 px-4 py-2 rounded-full shadow-lg shadow-primary/20 hover:bg-dark transition-colors"
             >
               <span class="w-2 h-2 bg-white animate-pulse rounded-full"></span>
               <span data-ig-label>Ver Reel</span>

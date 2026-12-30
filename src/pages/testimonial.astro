@@ -117,12 +117,14 @@ const testimonials = [
       <!-- Video Testimonial Destacado -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 max-w-4xl mx-auto mb-16 md:mb-24">
         <div>
-          <div class="video-testimonial relative w-full max-w-[320px] mx-auto rounded-[32px] overflow-hidden shadow-2xl border-8 border-white bg-dark animate-fade-in-up">
+          <div class="video-testimonial relative w-full max-w-80 mx-auto rounded-4xl overflow-hidden shadow-2xl border-8 border-white bg-dark animate-fade-in-up">
             <iframe 
               class="absolute inset-0 w-full h-full"
-              src="https://www.youtube.com/embed/M9RaiBp5DqU?si=6Jegcvkj3cJD6nBc"
+              src="https://www.youtube-nocookie.com/embed/M9RaiBp5DqU?si=6Jegcvkj3cJD6nBc"
               title="Testimonio ASISVE" 
               style="border: 0;" 
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
               allowfullscreen
             ></iframe>
@@ -130,12 +132,14 @@ const testimonials = [
           <p class="text-center mt-6 text-gray-500 font-medium italic">"Una historia de superación y esperanza"</p>
         </div>
          <div>
-          <div class="video-testimonial relative w-full max-w-[320px] mx-auto rounded-[32px] overflow-hidden shadow-2xl border-8 border-white bg-dark animate-fade-in-up">
+          <div class="video-testimonial relative w-full max-w-80 mx-auto rounded-4xl overflow-hidden shadow-2xl border-8 border-white bg-dark animate-fade-in-up">
             <iframe 
               class="absolute inset-0 w-full h-full"
-              src="https://www.youtube.com/embed/xWLoMt9yM-w" 
+              src="https://www.youtube-nocookie.com/embed/xWLoMt9yM-w" 
               title="Testimonio ASISVE" 
               style="border: 0;" 
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
               allowfullscreen
             ></iframe>
@@ -146,7 +150,7 @@ const testimonials = [
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-12">
         {testimonials.map((t, index) => (
-          <div class="bg-gray-50 p-6 md:p-8 rounded-[32px] relative animate-fade-in-up" style={`animation-delay: ${index * 150}ms`}>
+          <div class="bg-gray-50 p-6 md:p-8 rounded-4xl relative animate-fade-in-up" style={`animation-delay: ${index * 150}ms`}>
             <Quote size="48" class="text-primary/10 absolute top-6 md:top-8 right-6 md:right-8" />
             <div class="flex gap-1 mb-6">
               {[...Array(5)].map(() => <Star size="16" class="fill-primary text-primary" />)}

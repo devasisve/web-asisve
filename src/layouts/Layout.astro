@@ -55,8 +55,8 @@ const jsonLd = {
       },
       "geo": {
         "@type": "GeoCoordinates",
-        "latitude": 40.432658,
-        "longitude": -3.613328
+        "latitude": 40.4252117,
+        "longitude": -3.5854884
       },
       "telephone": "+34644740559",
       "email": "contacto@asisve.org",
@@ -116,8 +116,8 @@ const jsonLd = {
 		<!-- GEO Positioning Meta Tags -->
 		<meta name="geo.region" content="ES-M" />
 		<meta name="geo.placename" content="Madrid" />
-		<meta name="geo.position" content="40.432658;-3.613328" />
-		<meta name="ICBM" content="40.432658, -3.613328" />
+		<meta name="geo.position" content="40.4252117;-3.5854884" />
+		<meta name="ICBM" content="40.4252117, -3.5854884" />
 
 		<!-- Structured Data JSON-LD -->
 		<script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
@@ -125,6 +125,12 @@ const jsonLd = {
 		<slot name="head" />
 	</head>
 	<body>
+		<a
+			href="#main-content"
+			class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:bg-primary focus:text-white focus:px-4 focus:py-2 focus:rounded-xl focus:font-bold focus:shadow-lg"
+		>
+			Saltar al contenido principal
+		</a>
 		<Navbar />
 		<main id="main-content">
 			<slot />

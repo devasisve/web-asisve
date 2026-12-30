@@ -1,50 +1,51 @@
-# VARIABLES DE ENTORNO SEGURAS (Comentadas para evitar Error 500 en Hostinger)
-# SetEnv DB_PASS "Asisve01**"
-# SetEnv SMTP_PASS "Asisve$77"
-
-# 1. BLOQUEAR ACCESO A ARCHIVOS SENSIBLES
-<FilesMatch "^\.env|^\.git|^\.ht">
-    Order allow,deny
-    Deny from all
+# 1. BLOQUEAR ACCESO A ARCHIVOS SENSIBLES Y COPIAS DE SEGURIDAD
+<FilesMatch "(^\.env|^\.git|^\.ht|\.(zip|tar|gz|tgz|bak|sql|log)$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
 </FilesMatch>
 
-# 2. CONFIGURACIÓN DE SEGURIDAD AVANZADA (Headers)
+# 2. CONFIGURACIÓN DE SEGURIDAD (Headers)
 <IfModule mod_headers.c>
     # Proteger contra Clickjacking
-    Header set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Frame-Options "SAMEORIGIN"
     # Proteger contra Sniffing de tipos de archivo
-    Header set X-Content-Type-Options "nosniff"
-    # Forzar HTTPS (HSTS) - Solo si tienes SSL activo
-    Header set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
-    # Protección básica XSS
-    Header set X-XSS-Protection "1; mode=block"
+    Header always set X-Content-Type-Options "nosniff"
+    # Forzar HTTPS (HSTS)
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
     # Política de Referencia
-    Header set Referrer-Policy "strict-origin-when-cross-origin"
-    
-    # Restricción de CORS (Comentadas para evitar Error 500 en Hostinger; manejado directamente en PHP por Response.php)
-    # SetEnvIf Origin "https://asisve.netlify.app" ALLOWED_ORIGIN=$0
-    # SetEnvIf Origin "https://forestgreen-pelican-956861.hostingersite.com" ALLOWED_ORIGIN=$0
-    # SetEnvIf Origin "https://asisve.org" ALLOWED_ORIGIN=$0
-    
-    # Header set Access-Control-Allow-Origin %{ALLOWED_ORIGIN}e env=ALLOWED_ORIGIN
-    # Header set Access-Control-Allow-Methods "POST, OPTIONS"
-    # Header set Access-Control-Allow-Headers "Content-Type"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    # Restringir APIs sensibles del navegador
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
 </IfModule>
 
 # 3. SEGURIDAD GENERAL
-# Ocultar la firma del servidor
 ServerSignature Off
-
-# Evitar el listado de directorios
 Options -Indexes
 
-# 4. MANEJO DE RUTAS ASTRO (Opcional, para SPA)
-<IfModule mod_rewrite.c>
-    RewriteEngine On
-    # Si el archivo o directorio no existe, redirigir a index.html (Útil para Astro)
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    # No redirigir si la ruta empieza por /api/
-    RewriteCond %{REQUEST_URI} !^/api/
-    RewriteRule ^ index.html [L]
+# 4. PÁGINA 404 PERSONALIZADA (Astro estático)
+ErrorDocument 404 /404.html
+
+# 5. COMPRESIÓN GZIP
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# 6. CACHÉ DE NAVEGADOR PARA ACTIVOS ESTÁTICOS
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType text/javascript "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType font/woff "access plus 1 year"
 </IfModule>
